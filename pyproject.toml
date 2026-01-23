@@ -1,0 +1,25 @@
+[project]
+name = "langgraph-learn"
+version = "0.1.0"
+description = "Project to learn Lang Graph"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.2.3",
+    "langchain-huggingface>=1.2.0",
+    "langchain-tavily>=0.2.16",
+    "langgraph>=1.0.5",
+    "python-dotenv>=1.2.1",
+    "huggingface_hub>=0.20.0",
+    "langchain-openai>=1.1.7",
+]
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
