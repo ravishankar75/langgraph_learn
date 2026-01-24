@@ -4,6 +4,7 @@ import os
 
 from dotenv import load_dotenv
 from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
+from langchain_openai import ChatOpenAI
 from langchain_tavily import TavilySearch
 
 
@@ -38,3 +39,14 @@ def init_environment():
     auto-loaded by functions).
     """
     load_dotenv(override=False)
+
+
+def get_openai_chat_model():
+    """Initialize and return OpenAI chat model."""
+
+    _ensure_env_loaded()
+    return ChatOpenAI(
+        model=os.getenv("LLM_MODEL_NAME", "gpt-3.5-turbo"),
+        api_key=os.getenv("HUGGINGFACEHUB_API_TOKEN"),
+        base_url=os.getenv("OPENAI_API_BASE_URL"),
+    )

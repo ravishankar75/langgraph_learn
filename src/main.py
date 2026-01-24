@@ -2,7 +2,11 @@ from langchain.messages import HumanMessage, SystemMessage
 
 from graphs.call_chain import build_graph as build_call_chain_graph
 from graphs.simplegraph import build_graph
-from tools.llm_setup import get_chat_model, get_tavily_search, init_environment
+from tools.llm_setup import (
+    get_chat_model,
+    get_tavily_search,
+    init_environment,
+)
 
 
 def main():
@@ -36,12 +40,12 @@ def main():
     call_chain = build_call_chain_graph()
 
     call_chain.invoke(
-        {"state_message": [HumanMessage(content="What is the capital of India?")]}
+        {"messages": [HumanMessage(content="What is the capital of China?")]}
     )
 
     call_chain.invoke(
         {
-            "state_message": [
+            "messages": [
                 HumanMessage(
                     content="What is 5 multiplied by 3?, Calculate it, using tool"
                 )
