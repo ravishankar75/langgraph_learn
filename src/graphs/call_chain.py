@@ -43,7 +43,7 @@ def build_graph() -> StateGraph:
     # Logic
     builder.add_edge(START, "llm_node")
     builder.add_conditional_edges("llm_node", tools_condition)
-    builder.add_edge("tools", END)
+    builder.add_edge("tools", "llm_node")
 
     # Add
     graph = builder.compile()
