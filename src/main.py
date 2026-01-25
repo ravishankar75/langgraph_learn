@@ -3,7 +3,7 @@ from langchain.messages import HumanMessage, SystemMessage
 from graphs.call_chain import build_graph as build_call_chain_graph
 from graphs.simplegraph import build_graph
 from tools.llm_setup import (
-    get_chat_model,
+    get_openai_chat_model,
     get_tavily_search,
     init_environment,
 )
@@ -14,7 +14,7 @@ def main():
 
     init_environment()
 
-    chat_model = get_chat_model()
+    chat_model = get_openai_chat_model()
 
     messages = [
         SystemMessage(content="You're a helpful assistant"),

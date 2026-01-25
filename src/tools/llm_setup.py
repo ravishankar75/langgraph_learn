@@ -41,12 +41,22 @@ def init_environment():
     load_dotenv(override=False)
 
 
-def get_openai_chat_model():
+def get_openai_chat_model(local: bool = True):
     """Initialize and return OpenAI chat model."""
 
     _ensure_env_loaded()
-    return ChatOpenAI(
-        model=os.getenv("LLM_MODEL_NAME", "gpt-3.5-turbo"),
-        api_key=os.getenv("HUGGINGFACEHUB_API_TOKEN"),
-        base_url=os.getenv("OPENAI_API_BASE_URL"),
-    )
+
+    if local:
+        return ChatOpenAI(
+            model_name=os.getenv("LOCAL_LLM_MODEL_NAME"),
+            openai_api_key=os.getenv("LOCAL_API_KEY"),
+            openai_api_base=os.getenv("LOCAL_BASE_URL"),
+            temperature=0,
+        )
+    else:
+        return ChatOpenAI(
+            model_name=os.getenv("LLM_MODEL_NAME", "gpt-3.5-turbo"),
+            openai_api_key=os.getenv("HUGGINGFACEHUB_API_TOKEN"),
+            openai_api_base=os.getenv("OPENAI_BASE_URL"),
+            temperature=0,
+        )
