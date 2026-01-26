@@ -1,9 +1,8 @@
 from typing import Annotated, TypedDict
 
-from langgraph.graph import END, START, StateGraph
-from langgraph.prebuilt import tools_condition
-from langgraph.prebuilt import ToolNode
+from langgraph.graph import START, StateGraph
 from langgraph.graph.message import add_messages
+from langgraph.prebuilt import ToolNode, tools_condition
 
 from tools.llm_setup import get_openai_chat_model
 
@@ -24,7 +23,7 @@ def multiply(a: int, b: int) -> int:
 
 
 def llm_node(state: CallChainState) -> CallChainState:
-    chat_model = get_openai_chat_model()
+    chat_model = get_openai_chat_model(False)  # Use remote OpenAI model
     chat_model_with_tools = chat_model.bind_tools([multiply])
     messages = state["messages"]
     result = chat_model_with_tools.invoke(messages)
