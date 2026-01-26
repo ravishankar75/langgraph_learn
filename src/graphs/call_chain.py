@@ -1,5 +1,6 @@
 from typing import Annotated, TypedDict
 
+from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import START, StateGraph
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -44,6 +45,6 @@ def build_graph() -> StateGraph:
     builder.add_conditional_edges("llm_node", tools_condition)
     builder.add_edge("tools", "llm_node")
 
-    # Add
-    graph = builder.compile()
+    # Add memory, so that result is persisted across invocations
+    graph = builder.compile(checkpointer=MemorySaver())
     return graph
