@@ -29,8 +29,8 @@ def llm_node(state: CallChainState) -> CallChainState:
     messages = state["messages"]
     result = chat_model_with_tools.invoke(messages)
 
-    print("LLM Node tool processing:", result.tool_calls)
-    print("LLM Node processing:", result.content)
+    # print("LLM Node tool processing:", result.tool_calls)
+    # print("LLM Node processing:", result.content)
 
     return {"messages": [result]}
 
